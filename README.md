@@ -3,7 +3,7 @@
 
 **Proyecto final de Introducción a la Informática**
 
-**Autores:** Germán, Nerea, Ricardo y Diego A.
+**Autores:** Germán, Nerea Mateo, Ricardo García de la Fuentey Diego Alcoba.
 
 ## ¿En qué consiste?
 
@@ -61,11 +61,4 @@ Para ejecutar el programa es necesario tener instalado **Python 3** y la librer�
 ## Demo
 
 [Ver demostración de la órbita de Mercurio](orbita.gif)
-
-## Documentación
-
-Para ver una explicación más detallada del funcionamiento del programa, los cálculos utilizados, el reparto de tareas y algunas posibles mejoras, se puede consultar el siguiente documento:
-
-[Ver documento explicativo (PDF)](documento_orbitas.pdf)
-
 
