@@ -50,8 +50,7 @@ def calc_Circular(A):
 
 
 def calc_rad_relativo(R_planeta):
-    """Tamaño del punto: crece con el radio para que
-    Júpiter no tape el gráfico ni Mercurio desaparezca, pero suavizado."""
+    """Tamaño del punto de cada planeta."""
     return  R_planeta / (1.737 * (10**6))
 
 

@@ -124,39 +124,9 @@ def menu():
     
     }
 
-""" ¡ANTIGUA! 
-def menu():
-    planeta_elegido = elegir_planeta()
-
-    if planeta_elegido is None:
-        return None
-
-    valor_planeta = valores_planetas[planeta_elegido]
-    print(f"Has elegido {planeta_elegido}. Su valor es {valor_planeta}.")
-
-    valor_orbita = elegir_tipo_orbita()
-    print(f"Valor del tipo de órbita: {valor_orbita}.")
-
-    return {
-        "Planeta elegido": valor_planeta,
-        "Orbita elegida": valor_orbita,"""
 
 if __name__ == "__main__":
     print(menu())
 
-"""if final ANTIGUO!
-# para iniciar el programa, llamamos a la función menu()
-#y almacenamos el resultado en una variable llamada resultado.
-
-if __name__ == "__main__":
-    resultado = menu()
-    print(resultado)"""
-
-
-# esto?? Los resultados que se obtienen de la funcion menu() son un diccionario que 
-# contiene el valor del planeta elegido y el valor del tipo de órbita elegido.  
-# para acceder a estos valores hay que llamarlos de la siguiente manera:
-# resultado["planeta elegido"] para obtener el valor del planeta elegido (numero del 1 al 8)
-# resultado["Orbita elegida"] para obtener el valor del tipo de órbita elegido. (numero del 1 al 2)
 
 
