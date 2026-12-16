@@ -1,19 +1,29 @@
-# elegimos un diccionario llamado valores_planetas para almacenar el nombre del
-# planeta como una clave que es un numero ordenado del 1 al 8 segun su posicion en el sistema solar.
-valores_planetas = {
-    "Mercurio": 1,
-    "Venus": 2,
-    "Tierra": 3,
-    "Marte": 4,
-    "Júpiter": 5,
-    "Saturno": 6,
-    "Urano": 7,
-    "Neptuno": 8
-}
+"""Menu.py
+Pregunta al usuario qué planeta quiere ver y
+qué tipo de órbita (elíptica o circular"""
 
-# Función para normalizar el texto ingresado por el usuario
-# Evita errores tipo mayusculas, minusculas, acentos...
+# Valores_planeta asocia cada planeta a un número (1-8) según su posición respecto al Sol.
+# Ese número coincide con la columna "numero" de planetas.csv
+valores_planetas = {
+    "Mercurio" : 1,
+    "Venus" : 2,
+    "Tierra" : 3,
+    "Marte" : 4,
+    "Júpiter" : 5,
+    "Saturno" : 6,
+    "Urano" : 7,
+    "Neptuno" : 8,
+}
+    
+# Códigos de los tipos de órbita (los usa también funciones.animacion)
+ORBITA_ELIPTICA = 1
+ORBITA_CIRCULAR = 2
+
+
 def normalizar(texto):
+    """ Función para normalizar el texto ingresado por el usuario
+    Evita errores tipo mayusculas, minusculas, acentos..."""
+    
     texto = texto.strip().lower()
     vocales_con_tilde = "áéíóúü"
     vocales_sin_tilde = "aeiouu"
@@ -25,13 +35,12 @@ def normalizar(texto):
     return texto
 
 
-#funcion menu llamado elegir_planeta que permite al usuario elegir un planeta y el tipo de órbita que desea mostrar.
-# Muestra una lista de los planetas disponibles e invita a escribir el nombre de uno de ellos.
-# Si el planeta no existe o no se encuentra, pedirá que al menosescriba las tres primeras letras del nombre del planeta.
-
-
-
 def elegir_planeta():
+    """Muestra los planetas disponibles y pide un planeta al usuario
+    y devuelve su nombre, o None si escribe «salir».
+    Basta con escribir las tres primeras letras (p. ej. «jup» -> Júpiter).
+    Antes de devolver el planeta se pide confirmación (si/no)."""
+
     print("=== ÓRBITAS DEL SISTEMA SOLAR ===")
     print("Planetas disponibles:")
 
@@ -49,7 +58,7 @@ def elegir_planeta():
         if len(nombre) < 3:
             print("Escribe al menos las tres primeras letras.")
             continue
-
+    # Busca el planeta cuyas tres primeras letras coinciden.
         primeras_letras = nombre[:3]
         planeta_encontrado = None
 
@@ -61,26 +70,26 @@ def elegir_planeta():
         if planeta_encontrado is None:
             print("Ningún planeta empieza por esas tres letras.")
             continue
-
+        #Pide confirmación (si/no).Con ''no'' se vuelve a pedir otro planeta.
+        #Puedes escribir y ó n. 
         while True:
             respuesta = normalizar(
                 input(f"¿Quieres ver la órbita de {planeta_encontrado}? (si/no): ")
             )
 
-            if respuesta == "si" or respuesta == "s" or respuesta == "y":
+            if respuesta in ("si", "s", "y") :
                 return planeta_encontrado
-            elif respuesta == "no" or respuesta == "n":
+            elif respuesta in ("no", "n"):
                 break
             else:
-                print("Escribe «si» o «no».")
+                print("Escribe «si» o «no» tontoelculo ")
 
-# funcion elegir_tipo_orbita que permite al usuario elegir el tipo de órbita que desea mostrar.
-#para hacerlo mas sencillo, el usuario puede elegir entre dos opciones: órbita elíptica o circular.
-#si el usuario elije algo distinto a 1 o 2 se le pedira que elija una de las dos opciones disponibles.
-#en este punto ya no se permite salir del programa, ya que el usuario ya ha elegido un planeta y
-#se espera que elija un tipo de órbita para mostrar.
 
 def elegir_tipo_orbita():
+    """Pregunta el tipo de órbita y devuelve 1 (elíptica) o 2 (circular).
+    Si el usuario elije algo distinto a 1 o 2 se le pedira que elija una de las dos opciones disponibles.
+    Aquí ya no se puede salir: el usuario ha elegido planeta y debe elegir órbita."""
+    
     print("\n¿Qué tipo de órbita quieres mostrar?")
     print("1. Elíptica")
     print("2. Circular")
@@ -88,14 +97,34 @@ def elegir_tipo_orbita():
     while True:
         opcion = normalizar(input("Elige 1 o 2: "))
 
-        if opcion == "1" or opcion == "eliptica":
-            return 1
-        elif opcion == "2" or opcion == "circular":
-            return 2
+        if opcion in ("1", "eliptica"):
+            return ORBITA_ELIPTICA
+        elif opcion in ("2", "circular"):
+            return ORBITA_CIRCULAR
         else:
             print("Escribe «1» para elíptica o «2» para circular.")
 
 
+def menu():
+    """Ejecuta el menú completo.
+    Devuelve un diccionario con:
+      "planeta": número del planeta (1-8)
+        "orbita":  1 (elíptica) o 2 (circular)
+    o None si el usuario decide salir."""
+    planeta_elegido = elegir_planeta()
+    
+    if planeta_elegido is None:
+        return None
+
+    orbita = elegir_tipo_orbita()
+
+    return {
+        "planeta": valores_planetas[planeta_elegido],
+        "orbita": orbita,
+    
+    }
+
+""" ¡ANTIGUA! 
 def menu():
     planeta_elegido = elegir_planeta()
 
@@ -109,18 +138,25 @@ def menu():
     print(f"Valor del tipo de órbita: {valor_orbita}.")
 
     return {
-        "planeta elegido": valor_planeta,
-        "Orbita elegida": valor_orbita
-    }
+        "Planeta elegido": valor_planeta,
+        "Orbita elegida": valor_orbita,"""
+
+if __name__ == "__main__":
+    print(menu())
+
+"""if final ANTIGUO!
 # para iniciar el programa, llamamos a la función menu()
 #y almacenamos el resultado en una variable llamada resultado.
 
 if __name__ == "__main__":
     resultado = menu()
-    print(resultado)
+    print(resultado)"""
 
 
-# Los resultados que se obtienen de la funcion menu() son un diccionario que contiene el valor del planeta elegido y el valor del tipo de órbita elegido.  
+# esto?? Los resultados que se obtienen de la funcion menu() son un diccionario que 
+# contiene el valor del planeta elegido y el valor del tipo de órbita elegido.  
 # para acceder a estos valores hay que llamarlos de la siguiente manera:
 # resultado["planeta elegido"] para obtener el valor del planeta elegido (numero del 1 al 8)
 # resultado["Orbita elegida"] para obtener el valor del tipo de órbita elegido. (numero del 1 al 2)
+
+
