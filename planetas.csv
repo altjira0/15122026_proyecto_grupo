@@ -1,0 +1,9 @@
+numero,nombre,semieje_mayor_m,excentricidad,radio_m
+1,Mercurio,5.791e10,0.2056,2.4397e6
+2,Venus,1.0821e11,0.0068,6.0518e6
+3,Tierra,1.4960e11,0.0167,6.371e6
+4,Marte,2.2794e11,0.0934,3.3895e6
+5,Júpiter,7.7857e11,0.0484,6.9911e7
+6,Saturno,1.4335e12,0.0539,5.8232e7
+7,Urano,2.8725e12,0.0473,2.5362e7
+8,Neptuno,4.4951e12,0.0086,2.4622e7
