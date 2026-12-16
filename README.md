@@ -3,7 +3,7 @@
 
 **Proyecto final de Introducción a la Informática**
 
-**Autores:** Germán, Nerea Mateo, Ricardo García de la Fuentey Diego Alcoba.
+**Autores:** Germán Sánchez Vallespín, Nerea Mateo, Ricardo García de la Fuentey Diego Alcoba.
 
 ## ¿En qué consiste?
 
